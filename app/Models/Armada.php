@@ -3,11 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Armada extends Model
 {
     protected $fillable = [
+        'user_id',
         'plat_nomor',
         'jenis_kendaraan',
         'nama_supir',
@@ -19,6 +21,11 @@ class Armada extends Model
     public function pengirimen(): HasMany
     {
         return $this->hasMany(Pengiriman::class);
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 
     public function sisaKapasitas(): int

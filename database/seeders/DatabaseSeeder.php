@@ -147,5 +147,17 @@ class DatabaseSeeder extends Seeder
             'status_pengiriman' => 'Terkirim',
             'tanggal_kirim' => now()->subDays(2)->toDateString(),
         ]);
+        
+        // 6. Akun Demo Supir (terikat ke armada B 9124 UXT)
+        $supir = User::create([
+            'name' => 'Slamet Riyadi (Supir)',
+            'email' => 'supir@pelitaabadi.co.id',
+            'password' => Hash::make('password123'),
+            'role' => 'supir',
+            'no_hp' => '081255443322',
+        ]);
+
+        // Ikat armada ke akun supir
+        $a1->update(['user_id' => $supir->id]);
     }
 }

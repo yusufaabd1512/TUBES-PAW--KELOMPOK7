@@ -10,6 +10,7 @@ use App\Http\Controllers\TarifRuteController;
 use App\Http\Controllers\TrackingController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\SupirPengirimanController;
 
 // Halaman Publik (Cek Resi Pelanggan tanpa login)
 Route::get('/', [TrackingController::class, 'index'])->name('tracking');
@@ -50,4 +51,12 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/laporan/export-csv', [LaporanController::class, 'exportCsv'])->name('laporan.csv');
         Route::get('/laporan/print-pdf', [LaporanController::class, 'printPdf'])->name('laporan.pdf');
     });
+});
+
+// Portal Supir
+Route::middleware(['auth', 'role:supir'])->prefix('supir')->name('supir.')->group(function () {
+    Route::get('/tugas', [SupirPengirimanController::class, 'index'])->name('tugas.index');
+    Route::get('/tugas/{pengiriman}', [SupirPengirimanController::class, 'show'])->name('tugas.show');
+    Route::post('/tugas/{pengiriman}/mulai', [SupirPengirimanController::class, 'mulai'])->name('tugas.mulai');
+    Route::post('/tugas/{pengiriman}/selesai', [SupirPengirimanController::class, 'selesai'])->name('tugas.selesai');
 });

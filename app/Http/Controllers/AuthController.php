@@ -28,7 +28,11 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
-            return redirect()->intended(route('dashboard'))
+            $tujuan = Auth::user()->isSupir()
+                ? route('supir.tugas.index')
+                : route('dashboard');
+
+            return redirect()->intended($tujuan)
                 ->with('success', 'Selamat datang kembali, ' . Auth::user()->name . '!');
         }
 

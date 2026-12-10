@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -38,5 +39,15 @@ class User extends Authenticatable
     public function isStaf(): bool
     {
         return $this->role === 'staf';
+    }
+
+    public function isSupir(): bool
+    {
+        return $this->role === 'supir';
+    }
+
+    public function armada(): HasOne
+    {
+        return $this->hasOne(Armada::class);
     }
 }
